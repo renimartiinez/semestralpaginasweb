@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro</title>
+</head>
+<body>
+
+<h2>Registro de usuario</h2>
+
+<label>Escuela de procedencia:</label><br>
+<input type="text" id="escueladeprocedencia"><br><br>
+
+<label>Nombre completo:</label><br>
+<input type="text" id="nombrecompleto"><br><br>
+
+<label>Edad:</label><br>
+<input type="number" id="edad"><br><br>
+
+<label>Matricula:</label><br>
+<input type="number" id="matricula"><br><br>
+
+
+<button onclick="enviar()">Guardar</button>
+
+<p id="mensaje"></p>
+
+<script>
+function enviar() {
+
+  const escueladeprocedencia = document.getElementById("escueladeprocedencia").value;
+  const nombrecompleto = document.getElementById("nombrecompleto").value;
+  const edad = document.getElementById("edad").value;
+   const matricula = document.getElementById("matricula").value;
+
+  if (escueladeprocedencia === "" || nombrecompleto === "" || edad === "" || matricula === "" ) {
+    document.getElementById("mensaje").innerText = "Completa todos los campos";
+    return;
+  }
+
+  const datos = {
+    escueladeprocedencia: escueladeprocedencia,
+    nombrecompleto: nombrecompleto,
+    edad: edad,
+    matricula: matricula,
+  };
+
+  fetch("https://script.google.com/macros/s/AKfycbyt3IXvUpeZkrNrXNHm5C9HoIDnSkQB3eWDridWZyFziTkMi8uFfZEDJACpLPvmJ3NQwg/exec", {
+    method: "POST",
+    body: JSON.stringify(datos),
+    mode: "no-cors"
+  })
+  .then(() => {
+    document.getElementById("mensaje").innerText = "Datos enviados";
+  })
+  .catch(() => {
+    document.getElementById("mensaje").innerText = "Error al enviar";
+  });
+
+  // Limpiar
+  document.getElementById("escueladeprocedencia").value = "";
+  document.getElementById("nombrecompleto").value = "";
+  document.getElementById("edad").value = "";
+  document.getElementById("matricula").value = "";
+}
+
+
+</script>
+
+</body>
+</html>
